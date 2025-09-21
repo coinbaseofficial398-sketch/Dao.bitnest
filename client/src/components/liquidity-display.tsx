@@ -6,7 +6,7 @@ export default function LiquidityDisplay() {
   const [displayValue, setDisplayValue] = useState("38,343,600");
 
   useEffect(() => {
-    if (liquidity && 'amount' in liquidity && liquidity.amount) {
+    if (liquidity?.amount) {
       setDisplayValue(Number(liquidity.amount).toLocaleString());
     }
   }, [liquidity]);
@@ -37,7 +37,7 @@ export default function LiquidityDisplay() {
           Live Updates from Contract: 0x92b7807bF19b7DDdf89b706143896d05228f3121
         </div>
         
-        {liquidity && 'timestamp' in liquidity && liquidity.timestamp && (
+        {liquidity?.timestamp && (
           <div className="text-xs text-gray-500 mt-2">
             Last updated: {new Date(liquidity.timestamp).toLocaleString()}
           </div>

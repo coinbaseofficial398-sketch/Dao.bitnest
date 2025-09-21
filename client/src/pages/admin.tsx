@@ -8,6 +8,12 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
+interface AnalyticsResponse {
+  totalUsers: number;
+  activeUsers: number;
+  dailyNewUsers: number;
+}
+
 export default function Admin() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [credentials, setCredentials] = useState({ username: "", password: "" });
@@ -64,7 +70,7 @@ export default function Admin() {
   });
 
   // Fetch analytics
-  const { data: analytics, isLoading: analyticsLoading } = useQuery({
+  const { data: analytics, isLoading: analyticsLoading } = useQuery<AnalyticsResponse>({
     queryKey: ["/api/admin/analytics"],
     enabled: isLoggedIn,
   });
