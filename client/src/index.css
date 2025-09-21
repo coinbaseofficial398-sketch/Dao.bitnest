@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(166, 100%, 37%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(79, 93%, 53%);
+  --secondary-foreground: hsl(0, 0%, 0%);
+  --accent: hsl(149, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* BitNest specific colors */
+  --bitnest-primary: hsl(166, 84%, 39%);
+  --bitnest-secondary: hsl(79, 93%, 53%);
+  --bitnest-dark: hsl(0, 0%, 7%);
+  --bitnest-surface: hsl(0, 0%, 12%);
+  --bitnest-accent: hsl(149, 100%, 50%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(166, 100%, 37%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(79, 93%, 53%);
+  --secondary-foreground: hsl(0, 0%, 0%);
+  --accent: hsl(149, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bitnest-dark);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .liquidity-shadow {
+    text-shadow: 
+      0 0 10px rgba(16, 209, 157, 0.3),
+      0 0 20px rgba(16, 209, 157, 0.2),
+      0 0 40px rgba(16, 209, 157, 0.1);
+  }
+  
+  .liquidity-glow {
+    box-shadow: 
+      0 0 20px rgba(16, 209, 157, 0.2),
+      0 0 40px rgba(16, 209, 157, 0.1),
+      inset 0 0 20px rgba(16, 209, 157, 0.05);
+  }
+}
+
+@keyframes flow {
+  0%, 100% { 
+    transform: translateX(-200px) skewX(-15deg); 
+    opacity: 0; 
+  }
+  50% { 
+    transform: translateX(200px) skewX(-15deg); 
+    opacity: 0.4; 
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(16, 209, 157, 0.7); 
+  }
+  70% { 
+    box-shadow: 0 0 0 15px rgba(16, 209, 157, 0); 
+  }
+}
+
+@keyframes shimmer {
+  0% { 
+    background-position: -200% 0; 
+  }
+  100% { 
+    background-position: 200% 0; 
+  }
+}
+
+@keyframes liquid-stream {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-flow {
+  animation: flow 4s ease-in-out infinite;
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-liquid-stream {
+  animation: liquid-stream 3s ease-in-out infinite;
+  background: linear-gradient(-45deg, 
+    rgba(16, 209, 157, 0.1), 
+    rgba(16, 209, 157, 0.3), 
+    rgba(79, 225, 23, 0.2), 
+    rgba(16, 209, 157, 0.1)
+  );
+  background-size: 400% 400%;
+}
