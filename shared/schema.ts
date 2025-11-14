@@ -42,6 +42,16 @@ export const roiCalculations = pgTable("roi_calculations", {
   calculatedAt: timestamp("calculated_at").defaultNow(),
 });
 
+export const transactions = pgTable("transactions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  fromAddress: text("from_address").notNull(),
+  amount: numeric("amount", { precision: 20, scale: 8 }).notNull(),
+  txHash: text("tx_hash").notNull().unique(),
+  status: text("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   walletAddress: true,
   email: true,
@@ -70,6 +80,14 @@ export const insertRoiCalculationSchema = createInsertSchema(roiCalculations).pi
   apy: true,
 });
 
+export const insertTransactionSchema = createInsertSchema(transactions).pick({
+  userId: true,
+  fromAddress: true,
+  amount: true,
+  txHash: true,
+  status: true,
+});
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type LiquidityData = typeof liquidityData.$inferSelect;
@@ -80,3 +98,5 @@ export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type RoiCalculation = typeof roiCalculations.$inferSelect;
 export type InsertRoiCalculation = z.infer<typeof insertRoiCalculationSchema>;
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
