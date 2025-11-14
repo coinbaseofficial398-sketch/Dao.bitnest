@@ -53,7 +53,7 @@ export interface IStorage {
   
   // Transaction operations
   createTransaction(transaction: InsertTransaction): Promise<Transaction>;
-  getUserTransactions(userId: string): Promise<Transaction[]>;
+  getWalletTransactions(walletAddress: string): Promise<Transaction[]>;
   getTransactionByHash(txHash: string): Promise<Transaction | undefined>;
 }
 
@@ -180,11 +180,11 @@ export class DatabaseStorage implements IStorage {
     return tx;
   }
 
-  async getUserTransactions(userId: string): Promise<Transaction[]> {
+  async getWalletTransactions(walletAddress: string): Promise<Transaction[]> {
     return await db
       .select()
       .from(transactions)
-      .where(eq(transactions.userId, userId))
+      .where(eq(transactions.walletAddress, walletAddress))
       .orderBy(desc(transactions.createdAt));
   }
 

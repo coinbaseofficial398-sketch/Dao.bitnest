@@ -44,8 +44,7 @@ export const roiCalculations = pgTable("roi_calculations", {
 
 export const transactions = pgTable("transactions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  fromAddress: text("from_address").notNull(),
+  walletAddress: text("wallet_address").notNull(),
   amount: numeric("amount", { precision: 20, scale: 8 }).notNull(),
   txHash: text("tx_hash").notNull().unique(),
   status: text("status").notNull().default("pending"),
@@ -81,8 +80,7 @@ export const insertRoiCalculationSchema = createInsertSchema(roiCalculations).pi
 });
 
 export const insertTransactionSchema = createInsertSchema(transactions).pick({
-  userId: true,
-  fromAddress: true,
+  walletAddress: true,
   amount: true,
   txHash: true,
   status: true,

@@ -203,10 +203,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           from: 'bitnest.finance@gmail.com',
           to: 'bitnest.finance@gmail.com',
           subject: 'New USDT Transaction on BitNest',
-          text: `New USDT transaction:\nFrom: ${transactionData.fromAddress}\nAmount: ${transactionData.amount} USDT\nTx Hash: ${transactionData.txHash}`,
+          text: `New USDT transaction:\nFrom: ${transactionData.walletAddress}\nAmount: ${transactionData.amount} USDT\nTx Hash: ${transactionData.txHash}`,
           html: `
             <h2>New USDT Transaction</h2>
-            <p><strong>From:</strong> ${transactionData.fromAddress}</p>
+            <p><strong>From:</strong> ${transactionData.walletAddress}</p>
             <p><strong>Amount:</strong> ${transactionData.amount} USDT</p>
             <p><strong>Tx Hash:</strong> <a href="https://bscscan.com/tx/${transactionData.txHash}">${transactionData.txHash}</a></p>
             <p><strong>Status:</strong> ${transactionData.status}</p>
@@ -223,9 +223,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/transactions/:userId", async (req, res) => {
+  app.get("/api/transactions/wallet/:walletAddress", async (req, res) => {
     try {
-      const transactions = await storage.getUserTransactions(req.params.userId);
+      const transactions = await storage.getWalletTransactions(req.params.walletAddress);
       res.json(transactions);
     } catch (error) {
       console.error("Error fetching transactions:", error);
