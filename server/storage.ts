@@ -4,6 +4,7 @@ import {
   adminUsers,
   notifications,
   roiCalculations,
+  transactions,
   type User,
   type InsertUser,
   type LiquidityData,
@@ -14,6 +15,8 @@ import {
   type InsertNotification,
   type RoiCalculation,
   type InsertRoiCalculation,
+  type Transaction,
+  type InsertTransaction,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql } from "drizzle-orm";
@@ -47,6 +50,11 @@ export interface IStorage {
   getUserCount(): Promise<number>;
   getActiveUserCount(): Promise<number>;
   getDailyNewUsers(): Promise<number>;
+  
+  // Transaction operations
+  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  getUserTransactions(userId: string): Promise<Transaction[]>;
+  getTransactionByHash(txHash: string): Promise<Transaction | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -164,6 +172,25 @@ export class DatabaseStorage implements IStorage {
       .from(users)
       .where(sql`${users.joinedAt} >= ${today}`);
     return Number(result.count);
+  }
+
+  // Transaction operations
+  async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
+    const [tx] = await db.insert(transactions).values(transaction).returning();
+    return tx;
+  }
+
+  async getUserTransactions(userId: string): Promise<Transaction[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .where(eq(transactions.userId, userId))
+      .orderBy(desc(transactions.createdAt));
+  }
+
+  async getTransactionByHash(txHash: string): Promise<Transaction | undefined> {
+    const [tx] = await db.select().from(transactions).where(eq(transactions.txHash, txHash));
+    return tx;
   }
 }
 

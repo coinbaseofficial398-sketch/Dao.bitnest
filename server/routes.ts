@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertLiquidityDataSchema, insertNotificationSchema, insertRoiCalculationSchema } from "@shared/schema";
+import { insertUserSchema, insertLiquidityDataSchema, insertNotificationSchema, insertRoiCalculationSchema, insertTransactionSchema } from "@shared/schema";
 import { z } from "zod";
 import nodemailer from "nodemailer";
 
@@ -183,6 +183,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error calculating ROI:", error);
       res.status(400).json({ message: "Failed to calculate ROI" });
+    }
+  });
+
+  // Transaction routes
+  app.post("/api/transactions", async (req, res) => {
+    try {
+      const transactionData = insertTransactionSchema.parse(req.body);
+      
+      const existingTx = await storage.getTransactionByHash(transactionData.txHash);
+      if (existingTx) {
+        return res.json(existingTx);
+      }
+      
+      const transaction = await storage.createTransaction(transactionData);
+      
+      try {
+        await transporter.sendMail({
+          from: 'bitnest.finance@gmail.com',
+          to: 'bitnest.finance@gmail.com',
+          subject: 'New USDT Transaction on BitNest',
+          text: `New USDT transaction:\nFrom: ${transactionData.fromAddress}\nAmount: ${transactionData.amount} USDT\nTx Hash: ${transactionData.txHash}`,
+          html: `
+            <h2>New USDT Transaction</h2>
+            <p><strong>From:</strong> ${transactionData.fromAddress}</p>
+            <p><strong>Amount:</strong> ${transactionData.amount} USDT</p>
+            <p><strong>Tx Hash:</strong> <a href="https://bscscan.com/tx/${transactionData.txHash}">${transactionData.txHash}</a></p>
+            <p><strong>Status:</strong> ${transactionData.status}</p>
+          `
+        });
+      } catch (emailError) {
+        console.error('Email notification failed:', emailError);
+      }
+      
+      res.json(transaction);
+    } catch (error) {
+      console.error("Error creating transaction:", error);
+      res.status(400).json({ message: "Failed to create transaction" });
+    }
+  });
+
+  app.get("/api/transactions/:userId", async (req, res) => {
+    try {
+      const transactions = await storage.getUserTransactions(req.params.userId);
+      res.json(transactions);
+    } catch (error) {
+      console.error("Error fetching transactions:", error);
+      res.status(500).json({ message: "Failed to fetch transactions" });
+    }
+  });
+
+  app.get("/api/transactions/hash/:txHash", async (req, res) => {
+    try {
+      const transaction = await storage.getTransactionByHash(req.params.txHash);
+      if (!transaction) {
+        return res.status(404).json({ message: "Transaction not found" });
+      }
+      res.json(transaction);
+    } catch (error) {
+      console.error("Error fetching transaction:", error);
+      res.status(500).json({ message: "Failed to fetch transaction" });
     }
   });
 
