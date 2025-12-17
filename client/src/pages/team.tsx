@@ -1,4 +1,8 @@
+import { useWallet } from "@/contexts/WalletContext";
+
 export default function Team() {
+  const { isConnected, account, connectWallet, isConnecting } = useWallet();
+
   return (
     <div className="py-16 min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,17 +138,33 @@ export default function Team() {
         </div>
 
         {/* Connect Wallet CTA */}
-        <div className="text-center">
-          <div className="bg-gradient-to-r from-bitnest-primary/10 to-bitnest-secondary/10 rounded-3xl p-8">
-            <h3 className="text-2xl font-bold mb-4">Connect Your Wallet to Get Started</h3>
-            <p className="text-gray-400 mb-6">
-              Connect your wallet to access your referral dashboard and start building your team
-            </p>
-            <button className="bg-gradient-to-r from-bitnest-primary to-bitnest-secondary px-8 py-4 rounded-full font-bold text-black text-lg hover:shadow-xl hover:shadow-bitnest-primary/30 transition-all duration-300 transform hover:scale-105">
-              <i className="fas fa-wallet mr-2"></i>Connect Wallet
-            </button>
+        {!isConnected ? (
+          <div className="text-center">
+            <div className="bg-gradient-to-r from-bitnest-primary/10 to-bitnest-secondary/10 rounded-3xl p-8">
+              <h3 className="text-2xl font-bold mb-4">Connect Your Wallet to Get Started</h3>
+              <p className="text-gray-400 mb-6">
+                Connect your wallet to access your referral dashboard and start building your team
+              </p>
+              <button 
+                onClick={connectWallet}
+                disabled={isConnecting}
+                className="bg-gradient-to-r from-bitnest-primary to-bitnest-secondary px-8 py-4 rounded-full font-bold text-black text-lg hover:shadow-xl hover:shadow-bitnest-primary/30 transition-all duration-300 transform hover:scale-105"
+                data-testid="button-connect-wallet-team"
+              >
+                <i className="fas fa-wallet mr-2"></i>
+                {isConnecting ? 'Connecting...' : 'Connect Wallet'}
+              </button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="text-center">
+            <div className="bg-gradient-to-r from-bitnest-primary/10 to-bitnest-secondary/10 rounded-3xl p-8">
+              <h3 className="text-2xl font-bold mb-4 text-bitnest-primary">Wallet Connected</h3>
+              <p className="text-gray-400 mb-2">Your wallet is connected</p>
+              <p className="text-bitnest-accent font-mono">{account?.slice(0, 6)}...{account?.slice(-4)}</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

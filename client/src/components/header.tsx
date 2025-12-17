@@ -37,18 +37,10 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex space-x-6">
-            <Link href="/">
-              <a className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-dashboard">Dashboard</a>
-            </Link>
-            <Link href="/ecosystem">
-              <a className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-ecosystem">Ecosystem</a>
-            </Link>
-            <Link href="/calculator">
-              <a className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-calculator">ROI Calculator</a>
-            </Link>
-            <Link href="/admin">
-              <a className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-admin">Admin</a>
-            </Link>
+            <Link href="/" className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-dashboard">Dashboard</Link>
+            <Link href="/ecosystem" className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-ecosystem">Ecosystem</Link>
+            <Link href="/calculator" className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-calculator">ROI Calculator</Link>
+            <Link href="/admin" className="text-gray-300 hover:text-bitnest-primary transition-colors" data-testid="link-admin">Admin</Link>
           </nav>
 
           {!isConnected ? (
